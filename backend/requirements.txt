@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+google-genai
+pypdf2
+sqlalchemy
+chromadb
+python-multipart
+pytest
+python-dotenv

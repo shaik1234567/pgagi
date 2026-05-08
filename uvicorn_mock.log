@@ -1,0 +1,9 @@
+INFO:     Started server process [60548]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:32818 - "POST /upload-resume HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32818 - "GET /start-interview/cf92eabd-85e5-475f-ae22-a711b06fc524 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32818 - "OPTIONS /submit-answer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32834 - "POST /submit-answer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32834 - "GET /interview-summary/cf92eabd-85e5-475f-ae22-a711b06fc524 HTTP/1.1" 200 OK

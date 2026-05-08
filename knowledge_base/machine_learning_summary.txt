@@ -1,0 +1,25 @@
+Machine Learning (ML) is a field of artificial intelligence that focuses on the development of algorithms that allow computers to learn from and make predictions or decisions based on data.
+
+Supervised Learning:
+In supervised learning, the algorithm is trained on a labeled dataset, which means that each training example is paired with an output label. The goal is to learn a mapping from inputs to outputs. Common algorithms include Linear Regression, Logistic Regression, Support Vector Machines (SVM), and Decision Trees.
+
+Unsupervised Learning:
+Unsupervised learning involves training an algorithm on a dataset without explicit labels. The goal is to find hidden patterns or structures in the data. Common tasks include clustering (e.g., K-Means, Hierarchical Clustering) and dimensionality reduction (e.g., PCA, t-SNE).
+
+Reinforcement Learning:
+Reinforcement learning is an area of machine learning where an agent learns to make decisions by performing actions in an environment to maximize a reward. It is commonly used in robotics, gaming, and navigation.
+
+Deep Learning:
+Deep learning is a subfield of machine learning based on artificial neural networks with multiple layers (hence "deep"). It has been highly successful in tasks such as image recognition, natural language processing, and speech recognition.
+
+Evaluation Metrics:
+- Accuracy: The ratio of correctly predicted observations to the total observations.
+- Precision: The ratio of correctly predicted positive observations to the total predicted positives.
+- Recall (Sensitivity): The ratio of correctly predicted positive observations to all observations in actual class.
+- F1 Score: The weighted average of Precision and Recall.
+- ROC-AUC: Area Under the Receiver Operating Characteristic curve.
+
+Model Selection and Validation:
+- Cross-validation: A technique for assessing how the results of a statistical analysis will generalize to an independent data set.
+- Overfitting: When a model learns the detail and noise in the training data to the extent that it negatively impacts the performance of the model on new data.
+- Underfitting: When a model cannot capture the underlying trend of the data.

@@ -1,0 +1,11 @@
+
+> frontend@0.1.0 dev
+> next dev -p 3000
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+✓ Ready in 682ms
+
+○ Compiling / ...
+ GET / 200 in 5.3s (next.js: 5.0s, application-code: 336ms)
