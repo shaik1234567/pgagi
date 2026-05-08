@@ -1,45 +1,70 @@
-# AI-Powered Candidate Screening System
+# AI-Powered Candidate Screening System (PGAGI)
 
-This project is an AI-driven role-based candidate screening system. It simulates a technical interview by dynamically generating questions based on a candidate's resume, the selected job role, and a role-specific knowledge base using Retrieval-Augmented Generation (RAG).
+This project is an AI-driven role-based candidate screening system. It simulates a structured technical interview where questions are dynamically generated based on a candidate's resume, the selected job role, and a role-specific knowledge base (RAG).
 
-## Architecture
-- **Frontend**: Next.js (TypeScript, Tailwind CSS)
-- **Backend**: FastAPI (Python)
-- **AI/ML**: Google Gemini (1.5 Flash) for generation and embeddings
-- **Vector Store**: ChromaDB
-- **Database**: SQLite with SQLAlchemy
+## 🚀 Key Features
+- **Dynamic Question Generation**: Questions are not hardcoded but generated in real-time based on the resume and role.
+- **RAG Integration**: Uses a role-specific knowledge base to ensure questions are grounded in technical accuracy.
+- **Resume Analysis**: Automatically extracts skills, experience level, and domain expertise from PDF/Text resumes.
+- **Interactive Session**: Maintains conversation history for a natural interview flow.
+- **Final Evaluation**: Provides an AI-generated performance summary and hire/no-hire recommendation.
 
-## System Flow
-1. **Resume Processing**: Extracts text from PDF/Text resumes and parses skills/experience using Gemini.
-2. **Context Construction**: Uses the role and resume data to query a role-specific knowledge base.
-3. **RAG Pipeline**: Retrieves relevant technical chunks from the vector store to ground question generation.
-4. **Interactive Interview**: Generates questions dynamically and maintains session state.
-5. **Summary & Analysis**: Provides a full transcript and an AI-generated evaluation.
-
-## Key Design Decisions
-- **Modular Services**: Separate services for Resume Processing, RAG, and Interview Orchestration.
-- **RAG Implementation**: Used Gemini embeddings to ensure compatibility with the generation model. Chunks of 1000 characters with 200 overlap were used for context preservation.
-- **Persistence**: Used SQLite for session management to keep the demo lightweight yet functional.
-
-## Setup Instructions
-
-### Backend
-1. Navigate to `backend/`: `cd backend`
-2. Create a virtual environment: `python -m venv venv`
-3. Activate it: `source venv/bin/activate`
-4. Install dependencies: `pip install -r requirements.txt`
-5. Set your Gemini API Key: `export GEMINI_API_KEY=your_key_here`
-6. Start the server: `PYTHONPATH=.. uvicorn app.main:app --host 0.0.0.0 --port 8000`
+## 🏗️ System Architecture
 
 ### Frontend
-1. Navigate to `frontend/`: `cd frontend`
-2. Install dependencies: `npm install`
-3. Start the development server: `npm run dev`
-4. Open [http://localhost:3000](http://localhost:3000)
+- **Framework**: Next.js (TypeScript)
+- **Styling**: Tailwind CSS
+- **State Management**: React Hooks (useState/useEffect) for managing the interview flow.
 
-## Repository Structure
-- `backend/app/`: FastAPI application code.
-- `frontend/src/`: Next.js frontend code.
-- `knowledge_base/`: Source text files for RAG ingestion.
-- `data/`: Local storage for SQLite and ChromaDB.
+### Backend
+- **Framework**: FastAPI (Python)
+- **AI/ML SDK**: `google-genai` for Gemini 2.0 Flash (and Flash Latest)
+- **Vector Database**: ChromaDB for efficient retrieval of technical concepts.
+- **Database**: SQLite with SQLAlchemy for persisting interview sessions and transcripts.
+
+## 🧠 AI/ML & RAG Implementation
+1. **Knowledge Ingestion**: On startup, technical documents from `knowledge_base/` are chunked (1000 chars, 200 overlap) and embedded using `models/gemini-embedding-001`.
+2. **Contextual Retrieval**: For every question, the system generates a query based on the candidate's skills and the job role, retrieving the most relevant technical concepts.
+3. **Grounded Generation**: Gemini uses the retrieved context + candidate profile + interview history to craft the next question.
+
+## 🛠️ Setup Instructions
+
+### 1. Prerequisites
+- Python 3.9+
+- Node.js 18+
+- Google Gemini API Key
+
+### 2. Backend Setup
+```bash
+cd backend
+python -m venv venv
+# Windows:
+.\venv\Scripts\activate
+# Linux/Mac:
+source venv/bin/activate
+
+pip install -r requirements.txt
+
+# Create a .env file
+echo "GEMINI_API_KEY=your_key_here" > .env
+
+# Start server
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+### 3. Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000)
+
+## 📁 Project Structure
+- `backend/app/services/`: Core logic for RAG, Resume Parsing, and Interview Orchestration.
+- `backend/app/db/`: Database models and connection setup.
+- `frontend/src/app/`: Next.js pages and UI components.
+- `knowledge_base/`: Source text files used for the RAG pipeline.
+- `data/`: Local storage for the vector store and SQLite database.
+
 EOF
